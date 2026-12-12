@@ -1,0 +1,8 @@
+{
+  "scope": "提取 Markdown ATX 标题、无序列表项、普通行和围栏代码块，保留原文区间。最多 256 块，不解析内联语法。",
+  "domain": "0 至 15 个标题和 0 至 7 的块预算。",
+  "mutant": [
+    "fn markdown_diagnostic(n: i64, limit: i64) -> const u8[:] { if n >= limit || n >= 256 { return \"block limit\"; } return \"\"; }",
+    "fn markdown_diagnostic(n: i64, limit: i64) -> const u8[:] { if n > limit || n >= 256 { return \"block limit\"; } return \"\"; }"
+  ]
+}
